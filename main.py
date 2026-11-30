@@ -6,6 +6,9 @@ pygame.init()
 resolution = (1024, 768)
 pygame.display.set_mode(resolution)
 
+# Player
+
+
 # 2. Game loop
 while True:
 
