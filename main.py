@@ -15,7 +15,7 @@ player_speed = 1
 
 # 2. Game loop
 clock = pygame.time.Clock()
-FPS = 30
+FPS = 60
 while True:
 
     # 3. Event Handler
@@ -24,6 +24,7 @@ while True:
         if event.type == pygame.QUIT:
             exit()
     
+    # PLAYER. Movement System
     keys = pygame.key.get_pressed()
 
     if keys[pygame.K_w] and player_rect_y > 0:
@@ -38,19 +39,22 @@ while True:
     if keys[pygame.K_d] and player_rect_x < 1024-50:
         player_rect_x += player_speed
     
+    # PLAYER. Spinting (Shift)
     if keys[pygame.K_LSHIFT]:
-        if player_speed < 11:
+        if player_speed < 31:
             player_speed += 1
+        player.fill((0, 255, 255))
     
     else:
         if player_speed > 2:
             player_speed -= 1
-
+        player.fill((255, 255, 255))
+    
+    # 4. Frame zeichnen (rendering)
     screen.fill((0, 0, 0))
     
     screen.blit(player, (player_rect_x, player_rect_y))
 
-    # 4. Frame zeichnen (rendering)
     pygame.display.flip()
     clock.tick(FPS)
 
